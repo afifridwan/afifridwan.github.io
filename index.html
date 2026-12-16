@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<!--
+  Direction: owner's references (simplefolio, tabfolio, readcv-template). Accent is the blue from the company logos.
+  [Bracketed] values are placeholders for real content.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afif Ridwan, Motion Designer</title>
+  <meta name="description" content="Afif Ridwan, motion designer. Launch videos, UI animation and explainers that show how AI, SaaS and Web3 products work.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700">
+  <script>
+    // Set the theme before first paint so there is no flash of the wrong one.
+    (function () {
+      // Storage throws in sandboxed or privacy-locked pages; fall back to light.
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = ['light', 'dark', 'read'].indexOf(saved) > -1 ? saved : 'light';
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #f0f0ef;
+      --raised: #ffffff;
+      --ink: #111111;
+      --muted: #5f5f5f;
+      --line: #e4e4e2;
+      --guide: #d3d3d0;
+      --accent: #2b45ff;
+      --ok-bg: #e7f5ec;
+      --ok-ink: #17733d;
+      --bad: #c0362c;
+      --glass: rgb(255 255 255 / .25);
+      --glass-tone: saturate(180%) contrast(.55) brightness(1.45);
+      --glass-fx: blur(12px) var(--glass-tone);
+      --lens: #ffffff;
+      --hl-edge: #8a8a8a;
+      --rim: rgb(255 255 255 / 1);
+      --rim-soft: rgb(0 0 0 / .1);
+      --sheen: rgb(255 255 255 / .85);
+      --glint: rgb(255 255 255 / .95);
+      --glow: rgb(255 255 255 / .5);
+      --hover: rgb(0 0 0 / .05);
+      --col: 640px;
+      --gutter: 20px;
+      --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+      --section-s: clamp(48px, 6vw, 64px);
+      --section-m: clamp(64px, 9vw, 96px);
+      --section-l: clamp(80px, 12vw, 128px);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --bg: #0f0f10;
+      --surface: #1a1a1b;
+      --raised: #222224;
+      --ink: #f2f2f2;
+      --muted: #a1a1a1;
+      --line: #2a2a2c;
+      --guide: #38383b;
+      --accent: #7e8cff;
+      --ok-bg: #15291d;
+      --ok-ink: #6fd49a;
+      --bad: #ff8a80;
+      --glass: rgb(28 28 30 / .25);
+      --glass-tone: saturate(180%) contrast(.55) brightness(.5);
+      --lens: #3a3a3d;
+      --hl-edge: #9a9a9e;
+      --rim: rgb(255 255 255 / .45);
+      --rim-soft: rgb(255 255 255 / .1);
+      --sheen: rgb(255 255 255 / .14);
+      --glint: rgb(255 255 255 / .22);
+      --glow: rgb(255 255 255 / .1);
+      --hover: rgb(255 255 255 / .08);
+      color-scheme: dark;
+    }
+    /* Read: warm paper tones with softer contrast for long reads. */
+    [data-theme="read"] {
+      --bg: #f5eedc;
+      --surface: #ece3cc;
+      --raised: #fbf7ec;
+      --ink: #2b2118;
+      --muted: #6b5a45;
+      --line: #e0d4b8;
+      --guide: #cdbf9f;
+      --accent: #8a4b14;
+      --ok-bg: #e4ebd0;
+      --ok-ink: #3d6b1f;
+      --bad: #a8321f;
+      --glass: rgb(251 247 236 / .25);
+      --lens: #fbf7ec;
+      --hl-edge: #94826a;
+      --rim-soft: rgb(60 40 20 / .12);
+      --hover: rgb(60 40 20 / .06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "General Sans", ui-sans-serif, system-ui, sans-serif;
+      font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+      transition: background-color .35s, color .35s;
+    }
+    a, button, summary, label[for] { cursor: pointer; color: inherit; }
+    button:disabled { cursor: not-allowed; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .skip {
+      position: fixed; top: 12px; left: 12px; z-index: 60; padding: 10px 16px; border-radius: 999px;
+      background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; transform: translateY(-200%);
+    }
+    .skip:focus-visible { transform: none; }
+    main:focus { outline: none; }
+    .col { width: min(var(--col), 100% - var(--gutter) * 2); margin-inline: auto; }
+    .i { width: 18px; height: 18px; flex: none; }
+
+    /* Scroll progress, drawn as a timeline scrub line. */
+    .playhead { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 40; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+    /* Glass is kept to two controls: the dock and the back-to-top button. At 25% fill, the backdrop filter flattens what is behind so labels stay readable. */
+    .dock { position: fixed; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 30; display: flex; justify-content: center; pointer-events: none; }
+    .tabs { pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; }
+    .glass {
+      position: relative; isolation: isolate;
+      background: var(--glass);
+      -webkit-backdrop-filter: var(--glass-fx);
+      backdrop-filter: var(--glass-fx);
+      box-shadow:
+        inset 1.5px 1.5px 1px -.5px var(--rim),
+        inset -1.5px -1.5px 1px -.5px var(--glow),
+        inset 0 0 14px var(--glow),
+        0 0 0 1px var(--rim-soft),
+        0 16px 36px -14px rgb(0 0 0 / .35),
+        0 2px 6px rgb(0 0 0 / .08);
+    }
+    /* Gradient rim: catches light where the curve faces it. */
+    .glass::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(135deg, var(--rim) 0%, transparent 30%, transparent 70%, var(--rim) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    /* Specular sheen: light pooling on the upper half of the glass, under the solid tab. */
+    .glass::before {
+      content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(120% 90% at 30% -10%, var(--sheen), transparent 55%);
+      opacity: .5;
+    }
+    /* Chromium can bend the backdrop through an SVG displacement map, so the glass refracts at its curved edge.
+       Other browsers keep the frosted fallback above. Each map is drawn to its element's size in the script. */
+    .refract .tabs {
+      -webkit-backdrop-filter: blur(3px) url(#liquid) var(--glass-tone);
+      backdrop-filter: blur(3px) url(#liquid) var(--glass-tone);
+    }
+    .refract .to-top {
+      -webkit-backdrop-filter: blur(3px) url(#liquid-top) var(--glass-tone);
+      backdrop-filter: blur(3px) url(#liquid-top) var(--glass-tone);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: var(--raised); } }
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      .glass, .refract .glass { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .glass::before { display: none; }
+    }
+    /* Back-to-top floats just right of the dock, so the dock itself stays centred.
+       It appears once the visitor is a screen down and stays until they are back at the top. */
+    .dock-row { position: relative; display: flex; align-items: flex-end; }
+    .to-top {
+      position: absolute; bottom: 0; left: calc(100% + 10px);
+      display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; color: var(--ink);
+      pointer-events: auto; opacity: 0; scale: .6; visibility: hidden;
+      transition: opacity .3s, scale .45s cubic-bezier(.34, 1.4, .64, 1), transform .2s var(--ease-out), visibility 0s .45s;
+    }
+    .to-top.show {
+      opacity: 1; scale: 1; visibility: visible;
+      transition: opacity .3s, scale .45s cubic-bezier(.34, 1.4, .64, 1), transform .5s cubic-bezier(.34, 1.8, .64, 1), visibility 0s;
+      animation: top-pop .6s var(--ease-out);
+    }
+    /* Bounce only answers the visitor: arriving, hovering, pressing, clicking. Nothing loops. */
+    @keyframes top-pop { 0% { scale: .6; } 45% { scale: 1.12; } 70% { scale: .95; } 100% { scale: 1; } }
+    .to-top { overflow: hidden; }
+    .to-top .i { width: 20px; height: 20px; transition: transform .35s var(--ease-out); }
+    @media (hover: hover) {
+      .to-top:hover .i { transform: translateY(-2px); animation: top-hop .5s var(--ease-out); }
+    }
+    @keyframes top-hop { 0% { transform: none; } 35% { transform: translateY(-6px); } 60% { transform: translateY(1px); } 80% { transform: translateY(-3px); } 100% { transform: translateY(-2px); } }
+    /* Squash on press; the springy transform transition above bounces it back on release. */
+    /* Touch browsers barely hold :active, so a pointer listener sets .pressed for the same squash. */
+    .to-top { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .to-top.show:is(:active, .pressed) { transform: scale(.88); transition-duration: .3s, .45s, .1s, 0s; }
+    .to-top.launch .i { animation: top-launch .55s var(--ease-out); }
+    @keyframes top-launch { 0% { transform: none; } 35% { transform: translateY(-30px); opacity: 0; } 36% { transform: translateY(22px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* The current tab's solid pill. Liquid Glass UI's lens (liquid-dock.js) travels between pills and hides this one meanwhile. */
+    .tab-list { display: contents; }
+    .tabs a { position: relative; }
+    .tabs a > :not(.hl) { position: relative; z-index: 1; }
+    .tabs .hl {
+      position: absolute; inset: 0; border-radius: 999px; background: var(--lens); pointer-events: none;
+      /* The edge holds 3:1 against the pill and the page in every theme, so the current tab reads without its label. */
+      box-shadow: inset 0 0 0 1.5px var(--hl-edge), 0 1px 2px rgb(0 0 0 / .16), 0 4px 12px rgb(0 0 0 / .12);
+    }
+    [data-glass-moving] .hl { opacity: 0; }
+    /* High-contrast modes drop backgrounds and shadows, so the current pill gets a real border in the system highlight colour. */
+    @media (forced-colors: active) { .tabs .hl { border: 2px solid Highlight; } }
+    .tabs a, .theme-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+      font: inherit; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink);
+      background: none; border: 0; border-radius: 999px; transition: background-color .25s, transform .2s var(--ease-out);
+    }
+    .tabs a:hover, .theme-btn:hover { background: var(--hover); }
+    .theme-btn:active { transform: scale(.94); }
+    .tabs a[aria-current="true"] { font-weight: 600; }
+    .tabs a:focus-visible, .theme-btn:focus-visible { border-radius: 999px; }
+    .tabs a[aria-current="true"]:hover { background: none; }
+    .tabs .sep { width: 1px; height: 20px; background: var(--rim-soft); margin: 0 4px; }
+
+    .intro { padding-top: clamp(56px, 10vh, 104px); }
+    .intro > * { animation: rise .8s var(--ease-out) both; }
+    .intro > :nth-child(2) { animation-delay: .06s; }
+    .intro > :nth-child(3) { animation-delay: .12s; }
+    .intro > :nth-child(4) { animation-delay: .18s; }
+    .intro > :nth-child(5) { animation-delay: .24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    .profile { display: flex; align-items: center; gap: 20px; }
+    .portrait { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; flex: none; background: var(--surface); }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    h1 { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+    .role { margin: var(--s-1) 0 0; color: var(--muted); }
+    .available {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-2);
+      padding: 4px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink);
+      font-size: 13px; font-weight: 500;
+    }
+    /* Pulsing dot: marks a real state (taking bookings). Stops under reduced motion. */
+    .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex: none; animation: breathe 1.8s ease-in-out infinite; }
+    .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+    @keyframes ping { 0% { transform: scale(1); opacity: .7; } 75%, 100% { transform: scale(2.8); opacity: 0; } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.82); } }
+    .bio { margin: var(--s-5) 0 0; font-size: 19px; line-height: 1.55; letter-spacing: -.01em; }
+    .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 0; margin: var(--s-3) 0 0 calc(var(--s-1) * -1); padding: 0; }
+    /* 36px circle inside a 44px tap area. */
+    .socials a {
+      position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 44px; height: 44px;
+      color: var(--ink); text-decoration: none;
+    }
+    .socials a::before {
+      content: ""; position: absolute; inset: 4px; z-index: -1; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--raised); transition: border-color .2s, background-color .2s;
+    }
+    .socials a:hover::before { border-color: var(--ink); }
+    .socials a:active::before { background: var(--surface); }
+    .socials a:focus-visible { outline: none; }
+    .socials a:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .socials .i { width: 16px; height: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+    /* Equal halves when both labels fit; otherwise each wraps to a full-width row. */
+    @media (max-width: 640px) { .actions .btn { flex: 1 1 160px; white-space: nowrap; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
+      font: inherit; font-size: 16px; font-weight: 500; text-decoration: none;
+      border: 0; border-radius: 12px; transition: transform .2s var(--ease-out), background-color .2s, opacity .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-dark { background: var(--ink); color: var(--bg); }
+    .btn-dark:hover { opacity: .85; }
+    .btn-light { background: var(--surface); color: var(--ink); }
+    .btn-light:hover { background: var(--line); }
+
+    /* 16:9 frames with broadcast safe-area guides. */
+    .frame { position: relative; display: block; aspect-ratio: 16 / 9; width: 100%; background: var(--bg); border-radius: 14px; overflow: hidden; }
+    .frame::before, .frame::after { content: ""; position: absolute; border: 1px solid var(--guide); pointer-events: none; }
+    .frame::before { inset: 5%; }
+    .frame::after  { inset: 10%; border-style: dashed; }
+    .frame video, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .frame-note { position: absolute; left: 10%; bottom: 10%; transform: translate(12px, -10px); font-size: 14px; color: var(--muted); max-width: 70%; line-height: 1.4; }
+    .frame-tc { position: absolute; right: 10%; top: 10%; transform: translate(-12px, 10px); font-size: 13px; color: var(--muted); }
+    .scrub { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease-out); }
+
+    /* Section rhythm: big gaps before the main blocks, tight ones inside the CV run (tools to certifications). */
+    section { padding-top: var(--section-m); }
+    #work, #experience, #contact { padding-top: var(--section-l); }
+    #tools, #certifications { padding-top: var(--section-s); }
+    h2 { margin: 0 0 var(--s-5); font-size: 16px; font-weight: 600; letter-spacing: -.005em; }
+    .about p { margin: 0; color: var(--muted); }
+    .about p + p { margin-top: var(--s-4); }
+
+    /* Work is the main thing on the page: three tiles per row, spread nearly edge to edge. */
+    .wide { width: min(1760px, 100% - var(--gutter) * 2); margin-inline: auto; }
+    .wide > h2 { width: min(var(--col), 100%); margin-inline: auto; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-4); }
+    .tile {
+      all: unset; box-sizing: border-box; position: relative; display: block; cursor: pointer;
+      aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #1b1b1d;
+    }
+    .tile[hidden] { display: none; }
+    .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .thumb { position: absolute; inset: 0; transition: transform .7s var(--ease-out); }
+    .thumb::before, .thumb::after { content: ""; position: absolute; border: 1px solid #3a3a3d; pointer-events: none; }
+    .thumb::before { inset: 5%; }
+    .thumb::after { inset: 10%; border-style: dashed; }
+    .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .tile .frame-tc { color: #a1a1a1; z-index: 2; }
+    .tile:hover .thumb { transform: scale(1.035); }
+    .tile:active .thumb { transform: scale(1.01); }
+    /* Scrim keeps the white title readable over any thumbnail. */
+    .tile::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / .78) 100%); }
+    .cap { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 3; color: #fff; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+    .tile .scrub { z-index: 4; }
+    .tile:hover .scrub, .tile:focus-visible .scrub { transform: scaleX(1); }
+    .more-wrap[hidden] { display: none; }
+    .tile:not(:focus-visible) { outline: 1px solid rgb(255 255 255 / .07); outline-offset: -1px; }
+    .more-wrap { display: flex; justify-content: center; margin-top: var(--s-6); }
+    @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); } .cap { left: 20px; right: 20px; bottom: 16px; font-size: 17px; } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    /* CV rows: dates or labels on the left, content on the right. */
+    .cv { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); }
+    .cv > li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s-5); }
+    .cv .when { color: var(--muted); font-size: 15px; padding-top: 1px; white-space: nowrap; }
+    .cv h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; }
+    .cv .place { margin: 0; color: var(--muted); font-size: 15px; }
+    .cv p.desc { margin: var(--s-2) 0 0; color: var(--muted); }
+    .with-logo { display: flex; gap: 12px; align-items: flex-start; }
+    .logo { width: 36px; height: 36px; border-radius: 10px; overflow: hidden; flex: none; background: var(--surface); display: grid; place-items: center; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Marks exported without a background need room inside the tile. */
+    .logo.pad img { padding: 8px; object-fit: contain; }
+    .logo .i { width: 20px; height: 20px; color: var(--muted); }
+    /* Brand kits ship separate logos for light and dark grounds; show the one that matches the theme. */
+    .logo .on-dark, [data-theme="dark"] .logo .on-light { display: none; }
+    [data-theme="dark"] .logo .on-dark { display: block; }
+
+    .toolset { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolset li { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; font-size: 15px; }
+    .toolset img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+
+
+    .about .lead { color: var(--ink); }
+    .facts { gap: var(--s-3); margin-top: var(--s-6); }
+    .facts p { margin: 0; color: var(--ink); }
+    .next { margin-top: var(--s-6); }
+    .next h3 { margin: 0 0 var(--s-3); font-size: 16px; font-weight: 600; }
+    .next ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); counter-reset: step; }
+    .next li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); align-items: start; color: var(--muted); counter-increment: step; }
+    .next li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; }
+    .cert-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-block: -9px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: underline; text-decoration-color: var(--guide); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+    .cert-link:hover { text-decoration-color: var(--ink); }
+    .cert-link .i { width: 14px; height: 14px; color: var(--muted); }
+    .co-link { color: inherit; text-decoration: underline; text-decoration-color: var(--guide); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+    .co-link:hover { text-decoration-color: var(--ink); }
+    .co-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .co-link .i { width: 13px; height: 13px; margin-left: 4px; vertical-align: -1px; color: var(--muted); }
+
+    .touch h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-bottom: var(--s-4); }
+    .plugins-note { margin: 0; color: var(--muted); }
+    .plugins-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--guide); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+    .plugins-note a:hover { text-decoration-color: var(--ink); }
+    .touch-lede { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+    .contact-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-6); }
+    .contact-form .full { grid-column: 1 / -1; }
+    .contact-form input, .contact-form textarea {
+      display: block; width: 100%; box-sizing: border-box; min-height: 56px; padding: 15px 18px;
+      font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s;
+    }
+    .contact-form textarea { min-height: 168px; resize: vertical; line-height: 1.5; }
+    .contact-form ::placeholder { color: var(--muted); opacity: 1; }
+    .contact-form input:hover, .contact-form textarea:hover { border-color: var(--guide); }
+    .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .contact-form [aria-invalid="true"] { border-color: var(--bad); }
+    .form-error { margin: 0; min-height: 0; color: var(--bad); font-size: 15px; }
+    .form-error:empty, .form-status:empty { display: none; }
+    .form-status { margin: 0; font-size: 15px; color: var(--muted); }
+    .form-status.ok { color: var(--ok-ink); }
+    .send[aria-disabled="true"] { opacity: .6; cursor: progress; }
+    .send { width: 100%; min-height: 56px; border-radius: 16px; }
+    @media (max-width: 640px) { .contact-form { grid-template-columns: 1fr; } }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    footer { padding: var(--s-6) 0 128px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); margin-top: var(--section-m); }
+
+    /* Project dialog: the only other elevated surface. */
+    dialog { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 24px; background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px -20px rgb(0 0 0 / .4); }
+    dialog::backdrop { background: rgb(10 10 12 / .55); }
+    dialog[open] { animation: open .45s var(--ease-out); }
+    @keyframes open { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+    .dlg-inner { padding: clamp(16px, 3vw, 28px); }
+    .dlg-top { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 18px; }
+    .dlg-top h2 { margin: 0; font-size: clamp(22px, 3.5vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+    .dlg-top .meta { color: var(--muted); margin: 4px 0 0; }
+    .dlg-frame { background: var(--surface); border-radius: 18px; padding: 10px; }
+    .x-embed { background: var(--bg); border-radius: 14px; }
+    .x-facade { display: grid; justify-items: center; gap: var(--s-4); padding: clamp(40px, 9vw, 88px) var(--s-5); text-align: center; }
+    .x-facade p { margin: 0; color: var(--muted); max-width: 36ch; }
+    .x-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+    .x-load[aria-disabled="true"] { opacity: .6; cursor: progress; }
+    .x-status:empty { display: none; }
+    .x-embed.is-loaded { padding: var(--s-2) 0; }
+    .x-embed.is-loaded .x-facade { display: none; }
+    /* X sets inline margins on its iframe; override them to centre the post. */
+    .x-mount > * { margin-inline: auto !important; }
+    .dlg-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; margin-top: 24px; }
+    .dlg-body p { margin: 0; }
+    .dlg-body dl { margin: 0; display: grid; gap: 14px; }
+    .dlg-body dt { color: var(--muted); font-size: 14px; }
+    .dlg-body dd { margin: 0; }
+
+    @media (max-width: 760px) {
+      /* No room beside a centred dock: the button joins the dock's row and the pair stays centred. */
+      .to-top {
+        position: relative; left: auto; width: 0; margin-left: 0; overflow: hidden;
+        transition: width .45s var(--ease-out), margin-left .45s var(--ease-out), opacity .3s, scale .45s cubic-bezier(.34, 1.4, .64, 1), visibility 0s .45s;
+      }
+      .to-top.show {
+        width: 56px; margin-left: 10px;
+        transition: width .22s var(--ease-out), margin-left .22s var(--ease-out), opacity .3s, scale .45s cubic-bezier(.34, 1.4, .64, 1), transform .5s cubic-bezier(.34, 1.8, .64, 1), visibility 0s;
+        /* Width opens first, so the pop plays on a full circle rather than a clipped sliver. */
+        animation: top-pop .6s var(--ease-out) .12s backwards;
+      }
+      .to-top.show:is(:active, .pressed) { transition-duration: .22s, .22s, .3s, .45s, .1s, 0s; }
+    }
+    @media (max-width: 640px) {
+      /* Phone: icons only, named by aria-label. Tabs are pills wider than tall, so the glass lens,
+         which swells 12% wide and 35% tall as it moves, reads as a round drop rather than an upright egg. */
+      .tabs { padding: 4px; }
+      .tabs a, .theme-btn { justify-content: center; width: 64px; min-height: 44px; padding: 0; }
+      .tabs a > span:not(.hl), .theme-btn .tlabel { display: none; }
+      .tabs .i { width: 22px; height: 22px; }
+      .tabs .sep { height: 28px; }
+      .to-top { height: 52px; }
+      .to-top.show { width: 52px; }
+      /* Phone register: section gaps drop to roughly two-thirds of desktop. */
+      :root { --gutter: 16px; --section-s: 40px; --section-m: 48px; --section-l: 64px; }
+      .intro { padding-top: 40px; }
+      .profile { gap: var(--s-4); }
+      .grid { gap: var(--s-4); }
+      .portrait { width: 72px; height: 72px; }
+      .cv > li { grid-template-columns: 1fr; gap: var(--s-1); }
+      .dlg-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tabs a, .theme-btn { width: 50px; }
+      .tabs .sep { margin: 0 2px; }
+      .to-top.show { margin-left: 8px; }
+    }
+    @media (max-width: 359px) {
+      /* The pair measures 333px at the size above; square tabs let it fit a 320px screen. */
+      .tabs a, .theme-btn { width: 44px; }
+      .tabs .i { width: 20px; height: 20px; }
+      .to-top.show { margin-left: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- Icons: Phosphor Fill (MIT license), brand marks: Simple Icons. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquid" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feImage id="liquid-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="liquid-top" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="i-arrow-up" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm40.55,110.58-52,36A8,8,0,0,1,104,164V92a8,8,0,0,1,12.55-6.58l52,36a8,8,0,0,1,0,13.16Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 256 256" fill="currentColor"><path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 256 256" fill="currentColor"><path d="M165.78,224H208a16,16,0,0,0,16-16V170.35A8,8,0,0,0,212.94,163a23.37,23.37,0,0,1-8.94,1.77c-13.23,0-24-11.1-24-24.73s10.77-24.73,24-24.73a23.37,23.37,0,0,1,8.94,1.77A8,8,0,0,0,224,109.65V72a16,16,0,0,0-16-16H171.78a35.36,35.36,0,0,0,.22-4,36,36,0,0,0-72,0,35.36,35.36,0,0,0,.22,4H64A16,16,0,0,0,48,72v32.22a35.36,35.36,0,0,0-4-.22,36,36,0,0,0,0,72,35.36,35.36,0,0,0,4-.22V208a16,16,0,0,0,16,16h42.22"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 256 256" fill="currentColor"><path d="M192,136v72a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64h72a8,8,0,0,1,0,16H48V208H176V136a8,8,0,0,1,16,0Zm32-96a8,8,0,0,0-8-8H152a8,8,0,0,0-5.66,13.66L172.69,72l-42.35,42.34a8,8,0,0,0,11.32,11.32L184,83.31l26.34,26.35A8,8,0,0,0,224,104Z"/></symbol>
+    <symbol id="i-x" viewBox="-3 -3 30 30"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+    <symbol id="i-telegram" viewBox="-3 -3 30 30"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-linkedin" viewBox="-3 -3 30 30"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="i-tiktok" viewBox="-3 -3 30 30"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  </svg>
+  <div class="playhead" aria-hidden="true"></div>
+
+  <header class="dock">
+    <div class="dock-row">
+    <nav class="glass tabs" aria-label="Sections" data-glass-host>
+      <div class="tab-list" role="tablist" aria-label="Sections">
+        <a href="#work" role="tab" aria-selected="false" aria-label="Work"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Work</span></a>
+        <a href="#experience" role="tab" aria-selected="false" aria-label="Experience"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span>Experience</span></a>
+        <a href="#contact" role="tab" aria-selected="false" aria-label="Contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a>
+        <a href="#plugins" role="tab" aria-selected="false" aria-label="Plugins"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg><span>Plugins</span></a>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="theme-btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg><span class="tlabel">Light</span></button>
+    </nav>
+    <a href="#top" class="glass to-top" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="col intro">
+      <div class="profile">
+        <div class="portrait"><img src="assets/portrait.jpg" alt="Afif Ridwan" width="88" height="88" fetchpriority="high"></div>
+        <div>
+          <h1>Afif Ridwan</h1>
+          <p class="role">Motion Designer at vAPI Network</p>
+          <!-- Real state: taking bookings. The month updates itself; remove this line when fully booked. -->
+          <span class="available"><span class="dot" aria-hidden="true"></span><span class="booking">Booking for Dec</span></span>
+        </div>
+      </div>
+      <p class="bio">I make launch videos, UI animations and explainers that show how AI, SaaS and Web3 products work.</p>
+      <ul class="socials" aria-label="Social media">
+        <li><a href="https://x.com/afifridwan_" rel="noopener" aria-label="X, @afifridwan_" title="X · @afifridwan_"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@afifridwan_" rel="noopener" aria-label="TikTok, @afifridwan_" title="TikTok · @afifridwan_"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/afifridwan" rel="noopener" aria-label="LinkedIn, afifridwan" title="LinkedIn · afifridwan"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="https://t.me/afifridwan" rel="noopener" aria-label="Telegram, @afifridwan" title="Telegram · @afifridwan"><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg></a></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-dark" href="#work"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>See my work</a>
+        <a class="btn btn-light" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Start a project</a>
+      </div>
+    </div>
+
+    <section id="about" class="col about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p class="lead">I'm a motion designer with 4+ years of experience in product and UI animation. Since 2024 I've worked in-house at Vertical Studio AI and vAPI Network, making launch videos, explainers, UI animation and social ads for AI and Web3 products.</p>
+      <p>I take a video from start to finish on my own: I design the frames in Figma and Illustrator, animate in After Effects and edit in Premiere Pro. My team is 11 hours behind me, so remote work across time zones is routine.</p>
+      <ul class="cv facts">
+        <li><span class="when">Experience</span><p>4+ years in motion design</p></li>
+        <li><span class="when">Focus</span><p>Launch videos, explainers, UI animation, social ads</p></li>
+        <li><span class="when">Industries</span><p>AI, SaaS, Web3</p></li>
+        <li><span class="when">Open to</span><p>Freelance projects and full-time remote roles</p></li>
+      </ul>
+    </section>
+
+    <section id="work" class="wide" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <!-- TODO: put a still or a muted loop inside each .thumb, e.g.
+           <img src="assets/work/01.jpg" alt="" width="1280" height="720" loading="lazy"> -->
+      <div class="grid" id="work-grid">
+        <button class="tile" type="button" data-project="0" aria-label="Open project: vAPI Network - Airdrop campaign">
+          <span class="thumb"><span class="frame-tc num">01</span></span>
+          <span class="cap">vAPI Network - Airdrop campaign</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="1" aria-label="Open project: vAPI Network - Airdrop campaign">
+          <span class="thumb"><span class="frame-tc num">02</span></span>
+          <span class="cap">vAPI Network - Airdrop campaign</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="2" aria-label="Open project: vAPI Network - Airdrop campaign">
+          <span class="thumb"><span class="frame-tc num">03</span></span>
+          <span class="cap">vAPI Network - Airdrop campaign</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="3" aria-label="Open project: [Client] - [Project title 04]">
+          <span class="thumb"><span class="frame-tc num">04</span></span>
+          <span class="cap">[Client] - [project title 04]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="4" aria-label="Open project: [Client] - [Project title 05]">
+          <span class="thumb"><span class="frame-tc num">05</span></span>
+          <span class="cap">[Client] - [project title 05]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="5" aria-label="Open project: [Client] - [Project title 06]">
+          <span class="thumb"><span class="frame-tc num">06</span></span>
+          <span class="cap">[Client] - [project title 06]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="6" aria-label="Open project: [Client] - [Project title 07]" hidden>
+          <span class="thumb"><span class="frame-tc num">07</span></span>
+          <span class="cap">[Client] - [project title 07]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="7" aria-label="Open project: [Client] - [Project title 08]" hidden>
+          <span class="thumb"><span class="frame-tc num">08</span></span>
+          <span class="cap">[Client] - [project title 08]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="8" aria-label="Open project: [Client] - [Project title 09]" hidden>
+          <span class="thumb"><span class="frame-tc num">09</span></span>
+          <span class="cap">[Client] - [project title 09]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="9" aria-label="Open project: [Client] - [Project title 10]" hidden>
+          <span class="thumb"><span class="frame-tc num">10</span></span>
+          <span class="cap">[Client] - [project title 10]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="10" aria-label="Open project: [Client] - [Project title 11]" hidden>
+          <span class="thumb"><span class="frame-tc num">11</span></span>
+          <span class="cap">[Client] - [project title 11]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+        <button class="tile" type="button" data-project="11" aria-label="Open project: [Client] - [Project title 12]" hidden>
+          <span class="thumb"><span class="frame-tc num">12</span></span>
+          <span class="cap">[Client] - [project title 12]</span>
+          <span class="scrub" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="more-wrap"><button class="btn btn-light view-more" type="button" aria-controls="work-grid">View more</button></div>
+    </section>
+
+    <section id="experience" class="col" aria-labelledby="exp-h">
+      <h2 id="exp-h">Work experience</h2>
+      <ol class="cv">
+        <li>
+          <span class="when num">Sep 2026 to now</span>
+          <div class="with-logo">
+            <span class="logo"><img class="on-light" src="assets/logos/vapi-light.svg" alt="vAPI Network logo" width="36" height="36" loading="lazy"><img class="on-dark" src="assets/logos/vapi-dark.svg" alt="vAPI Network logo" width="36" height="36" loading="lazy"></span>
+            <div>
+              <h3>Motion Designer at <a class="co-link" href="https://vapinetwork.ai/" target="_blank" rel="noopener">vAPI Network<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3>
+              <p class="desc">Launch videos, UI animation and marketing visuals that make AI and blockchain ideas easy to follow. vAPI is a Vertical Labs venture; I work on it through my role at Vertical Studio AI.</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="when num">Sep 2024 to Nov 2026</span>
+          <div class="with-logo">
+            <span class="logo pad"><img class="on-light" src="assets/logos/vertical-light.svg" alt="Vertical Studio AI logo" width="36" height="36" loading="lazy"><img class="on-dark" src="assets/logos/vertical-dark.svg" alt="Vertical Studio AI logo" width="36" height="36" loading="lazy"></span>
+            <div>
+              <h3>Motion Designer at <a class="co-link" href="https://verticalstudio.ai/" target="_blank" rel="noopener">Vertical Studio AI<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a></h3>
+              <p class="desc">Product launch videos, explainers, UI/UX motion, showreels and social ads for Web3, SaaS and AI brands.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="tools" class="col" aria-labelledby="tools-h">
+      <h2 id="tools-h">Tools</h2>
+      <ul class="cv">
+        <li>
+          <span class="when">Software</span>
+          <ul class="toolset">
+            <li><img src="assets/tools/after-effects.svg" alt="" width="28" height="28" loading="lazy">After Effects</li>
+            <li><img src="assets/tools/premiere-pro.svg" alt="" width="28" height="28" loading="lazy">Premiere Pro</li>
+            <li><img src="assets/tools/illustrator.svg" alt="" width="28" height="28" loading="lazy">Illustrator</li>
+            <li><img src="assets/tools/figma.svg" alt="" width="28" height="28" loading="lazy">Figma</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">AI tools</span>
+          <ul class="toolset">
+            <li><img src="assets/tools/claude.svg" alt="" width="28" height="28" loading="lazy">Claude</li>
+            <li><img src="assets/tools/higgsfield.png" alt="" width="28" height="28" loading="lazy">Higgsfield</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Focus</span>
+          <p class="place" style="color:var(--ink)">Launch videos, explainers, UI animation, social ads</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="certifications" class="col" aria-labelledby="cert-h">
+      <h2 id="cert-h">Certifications</h2>
+      <ul class="cv">
+        <li><span class="when num">Jan 2024</span><div><h3>Character Design for Animation in Illustrator</h3><p class="place">Udemy · 2D Animation 101</p><a class="cert-link" href="https://www.udemy.com/certificate/UC-5085b377-5772-4f00-8a9d-8276a3ddb1a6/" target="_blank" rel="noopener">View certificate<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> for Character Design for Animation in Illustrator (opens in a new tab)</span></a></div></li>
+        <li><span class="when num">Dec 2023</span><div><h3>After Effects Motion Graphics</h3><p class="place">Udemy · Motion Hero</p><a class="cert-link" href="https://www.udemy.com/certificate/UC-cc968826-1fae-464c-8dee-a2d58f72f501/" target="_blank" rel="noopener">View certificate<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> for After Effects Motion Graphics (opens in a new tab)</span></a></div></li>
+        <li><span class="when num">Dec 2023</span><div><h3>Principles of Animation</h3><p class="place">Alison</p><a class="cert-link" href="https://alison.com/certification/check/2y10jXihYgtMG1s7MgJBWF279gsC39D4zteBvUimK1qCsvIMi6Ijda" target="_blank" rel="noopener">View certificate<svg class="i" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> for Principles of Animation (opens in a new tab)</span></a></div></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="col touch" aria-labelledby="contact-h">
+      <h2 id="contact-h">Get in touch</h2>
+      <p class="touch-lede">Tell me what you're making, when you need it and where the video will run. I'll reply by email.</p>
+      <!-- Formspree: set action to your endpoint (https://formspree.io/f/...). While it is mailto:, Send opens the visitor's email app. -->
+      <form class="contact-form" action="mailto:me.afifrp@gmail.com" method="post" novalidate>
+        <!-- Spam trap: bots fill it in, Formspree drops those messages. -->
+        <div class="sr-only" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="field">
+          <label class="sr-only" for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+        </div>
+        <div class="field full">
+          <label class="sr-only" for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="6" placeholder="What are you launching, and when does it need to be ready?" required></textarea>
+        </div>
+        <p class="form-error full" id="form-error" role="alert"></p>
+        <button class="btn btn-dark send full" type="submit">Send message</button>
+        <p class="form-status full" id="form-status" role="status"></p>
+      </form>
+      <div class="next">
+        <h3>What happens next</h3>
+        <ol>
+          <li>You send a short brief through this form.</li>
+          <li>I reply by email with questions and a quote.</li>
+          <li>We agree on the scope and timeline, then I start.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TODO: when the first plugin ships, list it here with what it does and a download link. -->
+    <section id="plugins" class="col" aria-labelledby="plugins-h">
+      <h2 id="plugins-h">Plugins</h2>
+      <p class="plugins-note">I'm building my first plugin. It will be listed here with a download link when it's ready. Follow me on <a href="https://x.com/afifridwan_" target="_blank" rel="noopener">X</a> or <a href="https://t.me/afifridwan" target="_blank" rel="noopener">Telegram</a> to hear when it's out.</p>
+    </section>
+  </main>
+
+  <footer class="col">
+    <span>© 2026 Afif Ridwan</span>
+  </footer>
+
+  <dialog id="project" aria-labelledby="dlg-title">
+    <div class="dlg-inner">
+      <div class="dlg-top">
+        <div><h2 id="dlg-title"></h2><p class="meta"></p></div>
+        <button class="btn btn-light close-btn" type="button" aria-label="Close project">Close</button>
+      </div>
+      <div class="dlg-frame"><span class="frame"><span class="frame-tc num"></span><span class="frame-note">[Project video or stills]</span></span></div>
+      <div class="dlg-body">
+        <p>[The brief, the idea, and what you did. Two or three short paragraphs.]</p>
+        <dl>
+          <div><dt>Client</dt><dd class="dlg-client">[Client]</dd></div>
+          <div><dt>Role</dt><dd class="dlg-role">[Your role]</dd></div>
+          <div><dt>Credits</dt><dd>[Collaborators, only real ones]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    var TIME_ZONE = 'Asia/Jakarta';
+
+    // Project data. Replace each entry with your real project; x is the post URL when the video lives on X.
+    var projects = Array.from({ length: 12 }, function (_, i) {
+      var n = String(i + 1).padStart(2, '0');
+      return { n: n, title: '[Client] - [Project title ' + n + ']', meta: '[Client] · [Your role] · [Year]' };
+    });
+    // Test entries: tiles 01-03 all point at the same post for now.
+    [0, 1, 2].forEach(function (i) {
+      Object.assign(projects[i], {
+        title: 'vAPI Network - Airdrop campaign',
+        meta: 'vAPI Network · Motion Designer · 2026',
+        client: 'vAPI Network',
+        role: 'Motion Designer',
+        x: 'https://x.com/vAPI_Network/status/2117950157022982440'
+      });
+    });
+
+    // Work grid shows one batch at a time: 3 tiles on phones (one column), 6 on wider screens.
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+    var moreBtn = document.querySelector('.view-more');
+    var phone = matchMedia('(max-width: 600px)');
+    var batches = 1;
+    function renderTiles() {
+      var shown = batches * (phone.matches ? 3 : 6);
+      tiles.forEach(function (t, i) { t.hidden = i >= shown; });
+      moreBtn.parentNode.hidden = shown >= tiles.length;
+    }
+    moreBtn.addEventListener('click', function () {
+      var before = tiles.filter(function (t) { return !t.hidden; }).length;
+      batches++;
+      renderTiles();
+      if (tiles[before]) tiles[before].focus();
+    });
+    phone.addEventListener('change', renderTiles);
+    renderTiles();
+
+    // Booking month follows the current month in Jakarta.
+    document.querySelector('.booking').textContent = 'Booking for ' + new Intl.DateTimeFormat('en', { month: 'short', timeZone: TIME_ZONE }).format(new Date());
+
+    // The glass lens paints the dock from an image of each <svg>, which can't reach the sprite through <use>, so dock icons carry their paths.
+    function inlineIcon(svg, id) {
+      var sym = document.getElementById(id), copy = svg.cloneNode(false);
+      copy.setAttribute('viewBox', sym.getAttribute('viewBox'));
+      copy.setAttribute('fill', 'currentColor');
+      copy.innerHTML = sym.innerHTML;
+      svg.replaceWith(copy);
+    }
+    document.querySelectorAll('.tabs svg').forEach(function (svg) { inlineIcon(svg, svg.querySelector('use').getAttribute('href').slice(1)); });
+
+    var root = document.documentElement;
+    var themeBtn = document.querySelector('.theme-btn');
+    // The button shows the current theme and cycles light, dark, read.
+    var themes = {
+      light: { next: 'dark', label: 'Light', icon: '#i-sun' },
+      dark: { next: 'read', label: 'Dark', icon: '#i-moon' },
+      read: { next: 'light', label: 'Read', icon: '#i-book' }
+    };
+    if (!themes[root.dataset.theme]) root.dataset.theme = 'light';
+    function syncTheme() {
+      var t = themes[root.dataset.theme];
+      themeBtn.querySelector('.tlabel').textContent = t.label;
+      inlineIcon(themeBtn.querySelector('svg'), t.icon.slice(1));
+      themeBtn.setAttribute('aria-label', 'Theme: ' + t.label + '. Switch to ' + themes[t.next].label.toLowerCase());
+    }
+    themeBtn.addEventListener('click', function () {
+      root.dataset.theme = themes[root.dataset.theme].next;
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      syncTheme();
+    });
+    syncTheme();
+
+    // The current tab holds the solid pill; liquid-dock.js slides the glass lens to it on `dock:select`.
+    var links = document.querySelectorAll('.tabs a');
+    var nav = document.querySelector('.tabs');
+    var hl = document.createElement('span');
+    hl.className = 'hl';
+    hl.setAttribute('aria-hidden', 'true');
+    hl.setAttribute('data-glass-highlight', '');
+    var navIds = ['work', 'experience', 'contact', 'plugins'];
+    function setCurrent(id) {
+      var cur = null;
+      links.forEach(function (a) {
+        var on = a.hash === '#' + id;
+        if (on) { a.setAttribute('aria-current', 'true'); cur = a; } else a.removeAttribute('aria-current');
+        a.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (cur) cur.prepend(hl); else hl.remove();
+      if (!tabList.contains(document.activeElement)) rove(cur || links[0]);
+      nav.dispatchEvent(new Event('dock:select'));
+    }
+    // The dock is a tablist (the glass lens needs role="tab"), so it follows that pattern:
+    // one Tab stop on the current tab, arrow keys, Home and End move between tabs, Enter goes there.
+    var tabList = nav.querySelector('[role="tablist"]');
+    function rove(to) { links.forEach(function (a) { a.tabIndex = a === to ? 0 : -1; }); }
+    tabList.addEventListener('keydown', function (e) {
+      var i = Array.prototype.indexOf.call(links, document.activeElement), n = links.length;
+      if (i < 0) return;
+      var to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      to = (to + n) % n;
+      rove(links[to]); links[to].focus();
+    });
+    tabList.addEventListener('focusout', function (e) {
+      if (!tabList.contains(e.relatedTarget)) rove(nav.querySelector('[aria-selected="true"]') || links[0]);
+    });
+    rove(links[0]);
+    // The nav has four stops; sections in between belong to the stop above them.
+    function currentSection() {
+      var mid = innerHeight * .5, cur = null;
+      navIds.forEach(function (id) { if (document.getElementById(id).getBoundingClientRect().top <= mid) cur = id; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = 'plugins';
+      return cur;
+    }
+
+    // Playhead + nav follow scroll position.
+    var head = document.querySelector('.playhead');
+    var toTop = document.querySelector('.to-top');
+    toTop.addEventListener('click', function () {
+      toTop.classList.remove('launch'); void toTop.offsetWidth; toTop.classList.add('launch');
+    });
+    toTop.addEventListener('animationend', function (e) { if (e.animationName === 'top-launch') toTop.classList.remove('launch'); });
+    toTop.addEventListener('pointerdown', function () { toTop.classList.add('pressed'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+      toTop.addEventListener(t, function () { toTop.classList.remove('pressed'); });
+    });
+    var ticking = false, last;
+    function draw() {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var prog = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
+      head.style.transform = 'scaleX(' + prog + ')';
+      // Shows a screen down, then stays while scrolling back up until the very top.
+      if (scrollY > innerHeight * .8) toTop.classList.add('show');
+      else if (scrollY < 8) toTop.classList.remove('show');
+      var cur = currentSection();
+      if (navTarget && cur === navTarget) { navTarget = null; clearTimeout(navGuard); }
+      if (!navTarget && cur !== last) { last = cur; setCurrent(cur); }
+      ticking = false;
+    }
+    addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+
+    // A nav click moves the lens straight to the target; scroll tracking pauses until the page reaches it,
+    // otherwise the lens steps through every section the smooth scroll passes.
+    var navTarget = null, navGuard;
+    function releaseNav() {
+      if (!navTarget) return;
+      navTarget = null; clearTimeout(navGuard);
+      last = null; draw();
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        navTarget = a.hash.slice(1);
+        last = navTarget; setCurrent(navTarget);
+        // Safety release in case the target can never become current, e.g. a short page end.
+        clearTimeout(navGuard); navGuard = setTimeout(releaseNav, 3000);
+      });
+    });
+    // The visitor taking over the scroll hands the lens back to scroll tracking.
+    ['wheel', 'touchstart', 'keydown'].forEach(function (type) { addEventListener(type, releaseNav, { passive: true }); });
+    addEventListener('resize', draw);
+
+    // Refraction maps for the glass: red and green push the backdrop toward the centre inside a bezel along the pill's edge.
+    var dockEl = document.querySelector('.tabs');
+    // userAgentData only exists on https and localhost, so file:// and LAN previews on a phone need the UA string.
+    // iOS browsers are all WebKit and send "CriOS", not "Chrome/", so they keep the frosted fallback.
+    var brands = navigator.userAgentData && navigator.userAgentData.brands;
+    var blink = /\bChrome\/\d/.test(navigator.userAgent) || !!(brands && brands.some(function (b) { return /Chromium/.test(b.brand); }));
+    function liquid(el, filterId) {
+      var filterEl = document.getElementById(filterId);
+      var mapEl = filterEl.querySelector('feImage');
+      var mapSize = '';
+      var drawMap = function () {
+        var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+        if (!w || !h || mapSize === w + 'x' + h) return;
+        mapSize = w + 'x' + h;
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
+        var r = h / 2, bezel = Math.min(r, 24);
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var vx = x + .5 - Math.min(Math.max(x + .5, r), w - r), vy = y + .5 - r;
+            var len = Math.sqrt(vx * vx + vy * vy), inside = r - len, ox = 0, oy = 0;
+            if (inside >= 0 && inside < bezel && len > 0) {
+              var t = 1 - inside / bezel, m = t * t;
+              ox = -vx / len * m; oy = -vy / len * m;
+            }
+            var i = (y * w + x) * 4;
+            px[i] = 128 + ox * 127; px[i + 1] = 128 + oy * 127; px[i + 2] = 128; px[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        [filterEl, mapEl].forEach(function (node) { node.setAttribute('width', w); node.setAttribute('height', h); });
+        mapEl.setAttribute('href', c.toDataURL());
+      };
+      drawMap();
+      new ResizeObserver(drawMap).observe(el);
+    }
+    if (blink && window.ResizeObserver) {
+      liquid(dockEl, 'liquid');
+      liquid(toTop, 'liquid-top');
+      root.classList.add('refract');
+    }
+    draw();
+
+    var dlg = document.getElementById('project');
+    var opener = null;
+    document.querySelectorAll('[data-project]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = projects[+btn.dataset.project];
+        dlg.querySelector('#dlg-title').textContent = p.title;
+        dlg.querySelector('.meta').textContent = p.meta;
+        dlg.querySelector('.dlg-client').textContent = p.client || '[Client]';
+        dlg.querySelector('.dlg-role').textContent = p.role || '[Your role]';
+        renderFrame(p);
+        opener = btn;
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.close-btn').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+
+    // X posts load only after a click, so visitors who never press it download nothing from X.
+    var xReady = null;
+    function loadX() {
+      if (!xReady) xReady = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://platform.x.com/widgets.js'; s.async = true; s.charset = 'utf-8';
+        s.onload = function () { window.twttr && twttr.ready ? twttr.ready(resolve) : reject(); };
+        s.onerror = function () { xReady = null; s.remove(); reject(); };
+        document.head.appendChild(s);
+      });
+      return xReady;
+    }
+    function renderFrame(p) {
+      var box = dlg.querySelector('.dlg-frame');
+      box.replaceChildren();
+      if (!p.x) {
+        box.innerHTML = '<span class="frame"><span class="frame-tc num"></span><span class="frame-note">[Project video or stills]</span></span>';
+        box.querySelector('.frame-tc').textContent = p.n;
+        return;
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'x-embed';
+      wrap.innerHTML =
+        '<div class="x-facade"><p>This video is posted on X. It loads here when you ask for it.</p>' +
+        '<div class="x-actions"><button class="btn btn-dark x-load" type="button">Load post from X</button>' +
+        '<a class="btn btn-light x-open" target="_blank" rel="noopener">Open on X</a></div>' +
+        '<p class="x-status" role="status"></p></div><div class="x-mount"></div>';
+      wrap.querySelector('.x-open').href = p.x;
+      var load = wrap.querySelector('.x-load'), status = wrap.querySelector('.x-status');
+      load.addEventListener('click', function () {
+        if (load.getAttribute('aria-disabled') === 'true') return;
+        load.setAttribute('aria-disabled', 'true');
+        status.textContent = 'Loading the post from X…';
+        var id = (p.x.match(/status\/(\d+)/) || [])[1];
+        loadX().then(function (t) {
+          return t.widgets.createTweet(id, wrap.querySelector('.x-mount'), {
+            theme: root.dataset.theme === 'dark' ? 'dark' : 'light', dnt: true, conversation: 'none', align: 'center'
+          });
+        }).then(function (el) {
+          if (!el) throw new Error('empty');
+          status.textContent = '';
+          wrap.classList.add('is-loaded');
+        }).catch(function () {
+          load.removeAttribute('aria-disabled');
+          status.textContent = 'The post did not load. X may be blocked on this network; use Open on X instead.';
+        });
+      });
+      box.appendChild(wrap);
+    }
+
+    // Get in touch: checks the fields, then sends through Formspree when the form's action
+    // points there, or opens the visitor's email app when it is still mailto:.
+    var form = document.querySelector('.contact-form');
+    var formError = document.getElementById('form-error');
+    var formStatus = document.getElementById('form-status');
+    var sendBtn = form.querySelector('.send');
+    var sending = false;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      formStatus.textContent = ''; formStatus.className = 'form-status full';
+      var fields = [form.name, form.email, form.message];
+      var bad = fields.filter(function (f) { f.value = f.value.trim() ? f.value : ''; return !f.checkValidity(); });
+      fields.forEach(function (f) {
+        if (bad.indexOf(f) > -1) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', 'form-error'); }
+        else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
+      });
+      if (bad.length) {
+        formError.textContent = bad[0] === form.email && form.email.value ? 'Check the email address.' : 'Please fill in your name, email and message.';
+        bad[0].focus();
+        return;
+      }
+      formError.textContent = '';
+      var subject = 'Project inquiry from ' + form.name.value.trim();
+      var endpoint = form.getAttribute('action');
+
+      if (!/^https:\/\/formspree\.io\//.test(endpoint)) {
+        var body = form.message.value.trim() + '\n\n' + form.name.value.trim() + '\n' + form.email.value.trim();
+        location.href = 'mailto:me.afifrp@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        formStatus.textContent = 'Your email app should open with the message ready to send.';
+        return;
+      }
+
+      var data = new FormData(form);
+      data.append('_subject', subject);
+      sending = true;
+      sendBtn.setAttribute('aria-disabled', 'true');
+      sendBtn.textContent = 'Sending…';
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          form.reset();
+          formStatus.className = 'form-status full ok';
+          formStatus.textContent = 'Thanks, your message is on its way. I will reply by email.';
+        })
+        .catch(function () {
+          formError.textContent = 'Your message could not be sent. Please try again, or message me on Telegram at @afifridwan.';
+        })
+        .finally(function () {
+          sending = false;
+          sendBtn.removeAttribute('aria-disabled');
+          sendBtn.textContent = 'Send message';
+        });
+    });
+
+    form.addEventListener('input', function (e) {
+      if (e.target.checkValidity()) { e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); }
+      if (!form.querySelector('[aria-invalid]')) formError.textContent = '';
+    });
+
+  </script>
+  <!-- Dock lens: Liquid Glass UI's GlassLens (MIT), built from liquid-dock/ with `npm run build`; bump ?v= after each build so browsers drop the cached copy. -->
+  <script src="liquid-dock.js?v=4" defer></script>
+</body>
+</html>
